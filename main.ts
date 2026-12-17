@@ -16,9 +16,10 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const outputPath = join(outputDir, "entry.txt");
 
 // Make sure the destination exists, then write the line as UTF-8
-// with a trailing newline so the file ends cleanly.
+// with a trailing newline so the file ends cleanly. Trimming first
+// guards against stray whitespace creeping in during future edits.
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(outputPath, line + "\n", "utf8");
+writeFileSync(outputPath, line.trim() + "\n", "utf8");
 
 // A small confirmation for whoever runs this by hand.
 console.log(`Wrote ${line.length} characters to ${outputPath}`);
